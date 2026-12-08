@@ -56,6 +56,7 @@ moodButtons.forEach(button => {
         moodMessage.textContent = moodMessages[selectedMood];
 
         updateStats();
+        updateAchievements();
 
     });
 
