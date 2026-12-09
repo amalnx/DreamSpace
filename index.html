@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -38,7 +37,49 @@
             <a href="#achievements" class="nav-link">🏆 Achievements</a>
         </nav>
 
+
         <div class="sidebar-bottom">
+
+            <!-- AMBIENT MUSIC PLAYER -->
+            <div class="music-player" id="musicPlayer">
+
+                <div class="music-info">
+                    <span class="music-icon">♫</span>
+
+                    <div>
+                        <h3>Cosmic Calm</h3>
+                        <p>Ambient Space Sounds</p>
+                    </div>
+                </div>
+
+                <audio id="ambientAudio" loop>
+                    <source src="assets/sounds/space-ambience.mp3" type="audio/mpeg">
+                </audio>
+
+                <div class="music-controls">
+
+                    <button id="musicToggle" class="music-toggle" type="button" aria-label="Play music">
+                        ▶
+                    </button>
+
+                    <div class="volume-control">
+                        <span>♪</span>
+
+                        <input
+                            type="range"
+                            id="volumeControl"
+                            min="0"
+                            max="1"
+                            step="0.01"
+                            value="0.3"
+                            aria-label="Music volume"
+                        >
+                    </div>
+
+                </div>
+
+            </div>
+
 
             <div class="mini-card">
                 <span>✦</span>
@@ -108,41 +149,26 @@
         <section class="stats-grid">
 
             <div class="stat-card">
-
                 <span class="stat-icon">✦</span>
-
                 <p>Collected Stars</p>
-
                 <h2 id="starCount">0</h2>
-
                 <small>Your universe is just beginning.</small>
-
             </div>
 
 
             <div class="stat-card">
-
                 <span class="stat-icon">📖</span>
-
                 <p>Journal Entries</p>
-
                 <h2 id="entryCount">0</h2>
-
                 <small>Little moments worth remembering.</small>
-
             </div>
 
 
             <div class="stat-card">
-
                 <span class="stat-icon">♡</span>
-
                 <p>Mood Check-ins</p>
-
                 <h2 id="moodCount">0</h2>
-
                 <small>Every feeling has a place here.</small>
-
             </div>
 
         </section>
@@ -177,45 +203,24 @@
                 </div>
 
 
-                <!-- Unlockable Moon -->
                 <div class="unlockable-planet moon locked" id="moon">
-
                     <span>☾</span>
-
                     <small>Moon</small>
-
-                    <div class="planet-status">
-                        Unlock at 20 stars
-                    </div>
-
+                    <div class="planet-status">Unlock at 20 stars</div>
                 </div>
 
 
-                <!-- Unlockable Dream Planet -->
                 <div class="unlockable-planet purple-planet locked" id="purplePlanet">
-
                     <span></span>
-
                     <small>Dream Planet</small>
-
-                    <div class="planet-status">
-                        Unlock at 50 stars
-                    </div>
-
+                    <div class="planet-status">Unlock at 50 stars</div>
                 </div>
 
 
-                <!-- Unlockable Golden Planet -->
                 <div class="unlockable-planet golden-planet locked" id="goldenPlanet">
-
                     <span></span>
-
                     <small>Golden Planet</small>
-
-                    <div class="planet-status">
-                        Unlock at 100 stars
-                    </div>
-
+                    <div class="planet-status">Unlock at 100 stars</div>
                 </div>
 
             </div>
@@ -319,24 +324,20 @@
                     <small>Amazing</small>
                 </button>
 
-
                 <button class="mood-btn" data-mood="Happy">
                     <span>☺</span>
                     <small>Happy</small>
                 </button>
-
 
                 <button class="mood-btn" data-mood="Calm">
                     <span>☾</span>
                     <small>Calm</small>
                 </button>
 
-
                 <button class="mood-btn" data-mood="Okay">
                     <span>☁</span>
                     <small>Okay</small>
                 </button>
-
 
                 <button class="mood-btn" data-mood="Sad">
                     <span>☂</span>
@@ -375,15 +376,11 @@
             </p>
 
 
-            <!-- MEMORY TIMELINE -->
             <div class="memory-timeline" id="memoryTimeline">
-
                 <!-- Saved memories will appear here automatically -->
-
             </div>
 
 
-            <!-- EMPTY MEMORY MESSAGE -->
             <div class="empty-memories" id="emptyMemories">
 
                 <span>☾</span>
@@ -422,11 +419,8 @@
             </p>
 
 
-            <!-- ACHIEVEMENT CARDS -->
             <div class="achievement-grid" id="achievementGrid">
-
                 <!-- Achievements will appear here automatically -->
-
             </div>
 
         </section>
