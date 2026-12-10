@@ -1237,3 +1237,248 @@ footer {
     }
 
 }
+/* ==============================
+   DREAMSPACE - DREAM GOALS
+================================= */
+
+.goals-section {
+    margin-bottom: 30px;
+}
+
+.goals-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 15px 0 22px;
+}
+
+/* GOAL INPUT */
+
+.goal-input-area {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.goal-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+
+    background: rgba(8, 11, 26, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.goal-input-area input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 15px rgba(146, 112, 255, 0.15);
+}
+
+.goal-input-area input::placeholder {
+    color: var(--muted);
+}
+
+.goal-input-area button {
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+}
+
+/* GOAL PROGRESS */
+
+.goal-progress {
+    margin-bottom: 25px;
+}
+
+.goal-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: var(--muted);
+    font-size: 12px;
+
+    margin-bottom: 10px;
+}
+
+#goalProgressText {
+    color: var(--lavender);
+}
+
+.goal-progress-bar {
+    width: 100%;
+    height: 8px;
+
+    background: rgba(197, 181, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#goalProgressFill {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--purple),
+        var(--pink)
+    );
+
+    border-radius: 20px;
+    box-shadow: 0 0 12px rgba(146, 112, 255, 0.5);
+
+    transition: width 0.5s ease;
+}
+
+/* GOAL ITEMS */
+
+.goal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.goal-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 16px;
+
+    background: rgba(8, 11, 26, 0.45);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    transition: 0.3s ease;
+}
+
+.goal-item:hover {
+    border-color: rgba(197, 181, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+.goal-text {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.goal-item.completed .goal-text {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+/* GOAL BUTTONS */
+
+.goal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.goal-actions button {
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: 0.3s ease;
+}
+
+.goal-complete {
+    padding: 8px 12px;
+    border-radius: 8px;
+
+    background: rgba(146, 112, 255, 0.15);
+    color: var(--lavender);
+
+    font-size: 11px;
+}
+
+.goal-complete:hover {
+    background: var(--purple);
+    color: white;
+}
+
+.goal-item.completed .goal-complete {
+    background: rgba(100, 210, 160, 0.15);
+    color: #8ce5bd;
+}
+
+.goal-delete {
+    width: 30px;
+    height: 30px;
+
+    border-radius: 8px;
+
+    background: rgba(255, 100, 130, 0.1);
+    color: #ff9eae;
+
+    font-size: 13px;
+}
+
+.goal-delete:hover {
+    background: rgba(255, 100, 130, 0.25);
+    transform: scale(1.08);
+}
+
+/* EMPTY GOALS */
+
+.empty-goals {
+    text-align: center;
+    padding: 30px 15px;
+
+    background: rgba(8, 11, 26, 0.3);
+    border: 1px dashed rgba(197, 181, 255, 0.2);
+    border-radius: 13px;
+}
+
+.empty-goals span {
+    display: block;
+    font-size: 30px;
+    color: var(--lavender);
+    margin-bottom: 12px;
+}
+
+.empty-goals h3 {
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.empty-goals p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .goal-input-area {
+        flex-direction: column;
+    }
+
+    .goal-input-area button {
+        width: 100%;
+    }
+
+    .goal-item {
+        align-items: flex-start;
+    }
+
+    .goal-actions {
+        gap: 5px;
+    }
+
+}
