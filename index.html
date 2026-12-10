@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -35,6 +36,7 @@
             <a href="#mood" class="nav-link">♡ Mood Tracker</a>
             <a href="#memories" class="nav-link">✧ Memory Lane</a>
             <a href="#achievements" class="nav-link">🏆 Achievements</a>
+            <a href="#goals" class="nav-link">🌠 Dream Goals</a>
         </nav>
 
 
@@ -169,6 +171,69 @@
                 <p>Mood Check-ins</p>
                 <h2 id="moodCount">0</h2>
                 <small>Every feeling has a place here.</small>
+            </div>
+
+        </section>
+
+
+        <!-- DREAM GOALS -->
+        <section class="section-card goals-section" id="goals">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">TURN YOUR DREAMS INTO REALITY</span>
+                    <h2>My Dream Goals</h2>
+                </div>
+
+                <span class="heading-icon">🌠</span>
+
+            </div>
+
+            <p class="goals-description">
+                Every big achievement begins with a little dream.
+                Set your goals and make them happen.
+            </p>
+
+            <!-- ADD GOAL -->
+            <div class="goal-input-area">
+
+                <input
+                    type="text"
+                    id="goalInput"
+                    placeholder="What do you want to achieve?"
+                    maxlength="100"
+                >
+
+                <button class="primary-btn" id="addGoal" type="button">
+                    Add Goal ✦
+                </button>
+
+            </div>
+
+            <!-- GOAL PROGRESS -->
+            <div class="goal-progress">
+
+                <div class="goal-progress-info">
+                    <span>Your Progress</span>
+                    <span id="goalProgressText">0% completed</span>
+                </div>
+
+                <div class="goal-progress-bar">
+                    <div id="goalProgressFill"></div>
+                </div>
+
+            </div>
+
+            <!-- GOAL LIST -->
+            <div class="goal-list" id="goalList">
+
+                <div class="empty-goals" id="emptyGoals">
+                    <span>☾</span>
+                    <h3>No dreams added yet</h3>
+                    <p>Start with one little goal today.</p>
+                </div>
+
             </div>
 
         </section>
@@ -447,6 +512,8 @@
     <script src="js/memories.js"></script>
     <script src="js/achievements.js"></script>
     <script src="js/music.js"></script>
+    <script src="js/goals.js"></script>
+
 </body>
 
 </html>
