@@ -1,37 +1,45 @@
 // =====================================
-// DREAMSPACE - TIME CAPSULE
+// DREAMSPACE - SECRET TIME CAPSULE
 // =====================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // =====================================
+    // ELEMENTS
+    // =====================================
+
+    const trigger = document.getElementById("timeCapsuleTrigger");
+    const overlay = document.getElementById("capsuleOverlay");
+    const closeButton = document.getElementById("closeCapsule");
+
     const titleInput = document.getElementById("capsuleTitle");
     const messageInput = document.getElementById("capsuleMessage");
     const dateInput = document.getElementById("capsuleDate");
+
     const sealButton = document.getElementById("sealCapsule");
     const capsuleList = document.getElementById("capsuleList");
     const emptyCapsules = document.getElementById("emptyCapsules");
 
     const STORAGE_KEY = "dreamTimeCapsules";
 
-    // Set minimum date to today
-    const today = new Date();
-    const todayString = [
-        today.getFullYear(),
-        String(today.getMonth() + 1).padStart(2, "0"),
-        String(today.getDate()).padStart(2, "0")
-    ].join("-");
+    let discoveryTimeout;
 
-    dateInput.min = todayString;
+    // =====================================
+    // DATE FUNCTIONS
+    // =====================================
 
-    // Load saved capsules
-    let capsules = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    function getTodayString() {
+        const today = new Date();
 
-    // Save capsules
-    function saveCapsules() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(capsules));
+        return [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+        ].join("-");
     }
 
-    // Format date
+    dateInput.min = getTodayString();
+
     function formatDate(date) {
         return new Date(date + "T00:00:00").toLocaleDateString("en-US", {
             year: "numeric",
@@ -40,21 +48,141 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Check whether capsule is unlocked
     function isUnlocked(capsule) {
-        return todayString >= capsule.unlockDate;
+        return getTodayString() >= capsule.unlockDate;
     }
 
-    // Calculate remaining days
     function getRemainingDays(date) {
-
         const target = new Date(date + "T00:00:00");
-        const current = new Date(todayString + "T00:00:00");
+        const current = new Date(getTodayString() + "T00:00:00");
 
-        return Math.ceil((target - current) / (1000 * 60 * 60 * 24));
+        return Math.ceil(
+            (target - current) / (1000 * 60 * 60 * 24)
+        );
     }
 
-    // Create a capsule
+    // =====================================
+    // LOCAL STORAGE
+    // =====================================
+
+    let capsules = [];
+
+    try {
+        capsules = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch (error) {
+        console.error("Could not load time capsules:", error);
+    }
+
+    function saveCapsules() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(capsules));
+    }
+
+    // =====================================
+    // SECRET DISCOVERY MESSAGE
+    // =====================================
+
+    function showDiscoveryMessage() {
+
+        const existingToast = document.querySelector(".capsule-discovery-toast");
+
+        if (existingToast) {
+            existingToast.remove();
+        }
+
+        const toast = document.createElement("div");
+
+        toast.className = "capsule-discovery-toast";
+        toast.textContent = "You have good eyes! You found the Time Capsules! 💌";
+
+        document.body.appendChild(toast);
+
+        // Show the discovery message
+        requestAnimationFrame(() => {
+            toast.classList.add("show");
+        });
+
+        // Remove message after a short delay
+        setTimeout(() => {
+            toast.classList.remove("show");
+
+            setTimeout(() => toast.remove(), 400);
+
+        }, 1800);
+    }
+
+    // =====================================
+    // OPEN TIME CAPSULE MODAL
+    // =====================================
+
+    function openCapsuleModal() {
+
+        if (!overlay) return;
+
+        overlay.classList.add("active");
+
+        document.body.classList.add("capsule-modal-open");
+
+        overlay.setAttribute("aria-hidden", "false");
+
+        renderCapsules();
+    }
+
+    // =====================================
+    // CLOSE TIME CAPSULE MODAL
+    // =====================================
+
+    function closeCapsuleModal() {
+
+        if (!overlay) return;
+
+        overlay.classList.remove("active");
+
+        document.body.classList.remove("capsule-modal-open");
+
+        overlay.setAttribute("aria-hidden", "true");
+    }
+
+    // =====================================
+    // SECRET ENVELOPE BUTTON
+    // =====================================
+
+    trigger.addEventListener("click", () => {
+
+        clearTimeout(discoveryTimeout);
+
+        showDiscoveryMessage();
+
+        discoveryTimeout = setTimeout(() => {
+            openCapsuleModal();
+        }, 1100);
+
+    });
+
+    // Close button
+    closeButton.addEventListener("click", closeCapsuleModal);
+
+    // Close when clicking outside the modal
+    overlay.addEventListener("click", (event) => {
+
+        if (event.target === overlay) {
+            closeCapsuleModal();
+        }
+
+    });
+
+    // Close with Escape key
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape" && overlay.classList.contains("active")) {
+            closeCapsuleModal();
+        }
+
+    });
+
+    // =====================================
+    // CREATE TIME CAPSULE
+    // =====================================
+
     function createCapsule() {
 
         const title = titleInput.value.trim();
@@ -66,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        if (unlockDate < todayString) {
+        if (unlockDate < getTodayString()) {
             alert("Please select today or a future date.");
             return;
         }
@@ -91,7 +219,10 @@ document.addEventListener("DOMContentLoaded", () => {
         alert("Your time capsule has been sealed! 💌");
     }
 
-    // Delete a capsule
+    // =====================================
+    // DELETE TIME CAPSULE
+    // =====================================
+
     function deleteCapsule(id) {
 
         const confirmed = confirm(
@@ -106,28 +237,36 @@ document.addEventListener("DOMContentLoaded", () => {
         renderCapsules();
     }
 
-    // Display a capsule
+    // =====================================
+    // DISPLAY TIME CAPSULES
+    // =====================================
+
     function renderCapsules() {
 
         capsuleList.innerHTML = "";
 
         if (capsules.length === 0) {
-            capsuleList.appendChild(emptyCapsules);
-            emptyCapsules.style.display = "block";
+
+            if (emptyCapsules) {
+                capsuleList.appendChild(emptyCapsules);
+                emptyCapsules.style.display = "block";
+            }
+
             return;
         }
-
-        emptyCapsules.style.display = "none";
 
         capsules.forEach(capsule => {
 
             const unlocked = isUnlocked(capsule);
 
+            // Card
             const card = document.createElement("div");
+
             card.className = unlocked
                 ? "capsule-card unlocked"
                 : "capsule-card locked";
 
+            // Header
             const header = document.createElement("div");
             header.className = "capsule-card-header";
 
@@ -140,16 +279,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             header.append(icon, title);
 
+            // Unlock date
             const date = document.createElement("p");
             date.className = "capsule-date";
-            date.textContent = "Unlock date: " + formatDate(capsule.unlockDate);
 
+            date.textContent =
+                "Unlock date: " + formatDate(capsule.unlockDate);
+
+            // Content
             const content = document.createElement("div");
             content.className = "capsule-content";
 
             if (unlocked) {
 
                 const message = document.createElement("p");
+
                 message.className = "capsule-message";
                 message.textContent = capsule.message;
 
@@ -160,6 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const remainingDays = getRemainingDays(capsule.unlockDate);
 
                 const lockedMessage = document.createElement("p");
+
                 lockedMessage.className = "capsule-locked-message";
 
                 lockedMessage.textContent =
@@ -170,7 +315,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 content.appendChild(lockedMessage);
             }
 
+            // Delete button
             const deleteButton = document.createElement("button");
+
             deleteButton.className = "capsule-delete-btn";
             deleteButton.type = "button";
             deleteButton.textContent = "Delete";
@@ -179,17 +326,28 @@ document.addEventListener("DOMContentLoaded", () => {
                 deleteCapsule(capsule.id);
             });
 
-            card.append(header, date, content, deleteButton);
+            card.append(
+                header,
+                date,
+                content,
+                deleteButton
+            );
 
             capsuleList.appendChild(card);
 
         });
     }
 
-    // Event listener
+    // =====================================
+    // EVENT LISTENERS
+    // =====================================
+
     sealButton.addEventListener("click", createCapsule);
 
-    // Initial display
+    // =====================================
+    // INITIAL DISPLAY
+    // =====================================
+
     renderCapsules();
 
 });
