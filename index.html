@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,7 +16,6 @@
 
     <!-- Animated Galaxy Background -->
     <div class="stars"></div>
-
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
@@ -38,8 +36,8 @@
             <a href="#achievements" class="nav-link">🏆 Achievements</a>
             <a href="#goals" class="nav-link">🌠 Dream Goals</a>
             <a href="#challenges" class="nav-link">⚡ Daily Challenges</a>
+            <a href="#timeCapsule" class="nav-link">💌 Time Capsule</a>
         </nav>
-
 
         <div class="sidebar-bottom">
 
@@ -83,7 +81,6 @@
 
             </div>
 
-
             <div class="mini-card">
                 <span>✦</span>
                 <p>Your universe is growing.</p>
@@ -94,10 +91,8 @@
 
     </aside>
 
-
     <!-- MAIN CONTENT -->
     <main class="main-content" id="home">
-
 
         <!-- HEADER -->
         <header class="topbar">
@@ -119,7 +114,6 @@
             </div>
 
         </header>
-
 
         <!-- HERO SECTION -->
         <section class="hero-card" id="galaxy">
@@ -147,7 +141,6 @@
 
         </section>
 
-
         <!-- STATISTICS -->
         <section class="stats-grid">
 
@@ -158,14 +151,12 @@
                 <small>Your universe is just beginning.</small>
             </div>
 
-
             <div class="stat-card">
                 <span class="stat-icon">📖</span>
                 <p>Journal Entries</p>
                 <h2 id="entryCount">0</h2>
                 <small>Little moments worth remembering.</small>
             </div>
-
 
             <div class="stat-card">
                 <span class="stat-icon">♡</span>
@@ -175,7 +166,6 @@
             </div>
 
         </section>
-
 
         <!-- DREAM GOALS -->
         <section class="section-card goals-section" id="goals">
@@ -196,7 +186,6 @@
                 Set your goals and make them happen.
             </p>
 
-            <!-- ADD GOAL -->
             <div class="goal-input-area">
 
                 <input
@@ -212,7 +201,6 @@
 
             </div>
 
-            <!-- GOAL PROGRESS -->
             <div class="goal-progress">
 
                 <div class="goal-progress-info">
@@ -226,7 +214,6 @@
 
             </div>
 
-            <!-- GOAL LIST -->
             <div class="goal-list" id="goalList">
 
                 <div class="empty-goals" id="emptyGoals">
@@ -238,7 +225,6 @@
             </div>
 
         </section>
-
 
         <!-- DAILY CHALLENGES -->
         <section class="section-card challenges-section" id="challenges">
@@ -259,12 +245,8 @@
                 challenges and collect cosmic rewards.
             </p>
 
-            <!-- DAILY CHALLENGE LIST -->
-            <div class="challenge-list" id="challengeList">
-                <!-- Challenges will appear here using JavaScript -->
-            </div>
+            <div class="challenge-list" id="challengeList"></div>
 
-            <!-- DAILY PROGRESS -->
             <div class="challenge-progress">
 
                 <div class="challenge-progress-info">
@@ -284,7 +266,85 @@
 
         </section>
 
+        <!-- TIME CAPSULE -->
+        <section class="section-card time-capsule-section" id="timeCapsule">
 
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">A MESSAGE THROUGH TIME</span>
+                    <h2>Time Capsule</h2>
+                </div>
+
+                <span class="heading-icon">💌</span>
+
+            </div>
+
+            <p class="time-capsule-description">
+                Write a little message to your future self.
+                Seal it away and let time reveal it when the moment arrives.
+            </p>
+
+            <!-- CREATE CAPSULE -->
+            <div class="capsule-form">
+
+                <div class="capsule-input-group">
+                    <label for="capsuleTitle">Give your letter a title</label>
+
+                    <input
+                        type="text"
+                        id="capsuleTitle"
+                        placeholder="A message for my future self..."
+                        maxlength="80"
+                    >
+                </div>
+
+                <div class="capsule-input-group">
+                    <label for="capsuleMessage">Your message</label>
+
+                    <textarea
+                        id="capsuleMessage"
+                        placeholder="Dear future me..."
+                        maxlength="3000"
+                    ></textarea>
+                </div>
+
+                <div class="capsule-input-group">
+                    <label for="capsuleDate">When should this letter unlock?</label>
+
+                    <input
+                        type="date"
+                        id="capsuleDate"
+                    >
+                </div>
+
+                <button class="primary-btn" id="sealCapsule" type="button">
+                    Seal My Time Capsule ✦
+                </button>
+
+            </div>
+
+            <!-- CAPSULE COLLECTION -->
+            <div class="capsule-collection">
+
+                <div class="capsule-collection-heading">
+                    <h3>My Sealed Letters</h3>
+                    <span>✧</span>
+                </div>
+
+                <div class="capsule-list" id="capsuleList">
+
+                    <div class="empty-capsules" id="emptyCapsules">
+                        <span>⌛</span>
+                        <h3>No time capsules yet</h3>
+                        <p>Your future memories are waiting to be created.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
 
         <!-- PERSONAL GALAXY -->
         <section class="section-card personal-galaxy-section" id="personalGalaxySection">
@@ -300,12 +360,10 @@
 
             </div>
 
-
             <p class="galaxy-description">
                 Every star represents a little moment you've collected.
                 Keep writing and checking in to grow your universe.
             </p>
-
 
             <div class="personal-galaxy" id="personalGalaxy">
 
@@ -313,20 +371,17 @@
                     ✦ Your universe is waiting to shine ✦
                 </div>
 
-
                 <div class="unlockable-planet moon locked" id="moon">
                     <span>☾</span>
                     <small>Moon</small>
                     <div class="planet-status">Unlock at 20 stars</div>
                 </div>
 
-
                 <div class="unlockable-planet purple-planet locked" id="purplePlanet">
                     <span></span>
                     <small>Dream Planet</small>
                     <div class="planet-status">Unlock at 50 stars</div>
                 </div>
-
 
                 <div class="unlockable-planet golden-planet locked" id="goldenPlanet">
                     <span></span>
@@ -336,8 +391,6 @@
 
             </div>
 
-
-            <!-- GALAXY PROGRESS -->
             <div class="galaxy-footer">
 
                 <p id="galaxyProgress">
@@ -352,11 +405,8 @@
 
         </section>
 
-
-
         <!-- JOURNAL AND INSPIRATION -->
         <section class="content-grid">
-
 
             <!-- DREAM JOURNAL -->
             <div class="section-card" id="journal">
@@ -372,25 +422,20 @@
 
                 </div>
 
-
                 <p>
                     What's floating around in your mind today?
                 </p>
-
 
                 <textarea
                     id="journalInput"
                     placeholder="Write your thoughts, dreams or little moments..."
                 ></textarea>
 
-
                 <button class="primary-btn" id="saveJournal">
                     Save your thoughts ✦
                 </button>
 
             </div>
-
-
 
             <!-- DAILY INSPIRATION -->
             <div class="section-card inspiration-card">
@@ -411,8 +456,6 @@
 
         </section>
 
-
-
         <!-- MOOD TRACKER -->
         <section class="section-card mood-section" id="mood">
 
@@ -426,7 +469,6 @@
                 <span class="heading-icon">♡</span>
 
             </div>
-
 
             <div class="mood-options">
 
@@ -457,14 +499,11 @@
 
             </div>
 
-
             <p id="moodMessage">
                 Your feelings are always welcome here.
             </p>
 
         </section>
-
-
 
         <!-- MEMORY LANE -->
         <section class="section-card memory-section" id="memories">
@@ -480,17 +519,12 @@
 
             </div>
 
-
             <p class="memory-description">
                 Look back at your thoughts, dreams and little moments.
                 Every memory tells a part of your story.
             </p>
 
-
-            <div class="memory-timeline" id="memoryTimeline">
-                <!-- Saved memories will appear here automatically -->
-            </div>
-
+            <div class="memory-timeline" id="memoryTimeline"></div>
 
             <div class="empty-memories" id="emptyMemories">
 
@@ -507,8 +541,6 @@
 
         </section>
 
-
-
         <!-- ACHIEVEMENTS -->
         <section class="section-card achievement-section" id="achievements">
 
@@ -523,20 +555,14 @@
 
             </div>
 
-
             <p class="achievement-description">
                 Celebrate the little milestones in your journey.
                 Every achievement tells a story.
             </p>
 
-
-            <div class="achievement-grid" id="achievementGrid">
-                <!-- Achievements will appear here automatically -->
-            </div>
+            <div class="achievement-grid" id="achievementGrid"></div>
 
         </section>
-
-
 
         <!-- FOOTER -->
         <footer>
@@ -549,8 +575,6 @@
 
     </main>
 
-
-
     <!-- JAVASCRIPT FILES -->
     <script src="js/app.js"></script>
     <script src="js/journal.js"></script>
@@ -560,6 +584,7 @@
     <script src="js/music.js"></script>
     <script src="js/goals.js"></script>
     <script src="js/challenges.js"></script>
+    <script src="js/timeCapsule.js"></script>
 
 </body>
 
