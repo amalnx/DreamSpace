@@ -1550,3 +1550,8 @@ footer {
         overflow: visible;
     }
 }
+@media (min-width: 601px) {
+    .sidebar-bottom .mini-card {
+        display: none;
+    }
+}
