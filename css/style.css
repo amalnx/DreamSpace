@@ -1752,3 +1752,238 @@ footer {
         font-size: 11px;
     }
 }
+/* =====================================
+   TIME CAPSULE
+===================================== */
+
+.time-capsule-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.time-capsule-description {
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 15px 0 28px;
+}
+
+.capsule-form {
+    background: rgba(146, 112, 255, 0.06);
+    border: 1px solid rgba(197, 181, 255, 0.12);
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.capsule-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.capsule-input-group label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.capsule-input-group input,
+.capsule-input-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(8, 11, 26, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.capsule-input-group input:focus,
+.capsule-input-group textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 15px rgba(146, 112, 255, 0.15);
+}
+
+.capsule-input-group textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.capsule-input-group input::placeholder,
+.capsule-input-group textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.7;
+}
+
+.capsule-input-group input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.capsule-form .primary-btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.capsule-collection {
+    margin-top: 35px;
+}
+
+.capsule-collection-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.capsule-collection-heading h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--text);
+}
+
+.capsule-collection-heading span {
+    color: var(--lavender);
+    font-size: 22px;
+}
+
+.capsule-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.capsule-card {
+    padding: 22px;
+    border-radius: 16px;
+    background: rgba(20, 26, 53, 0.8);
+    border: 1px solid var(--border);
+    transition: 0.3s ease;
+    min-width: 0;
+}
+
+.capsule-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(197, 181, 255, 0.35);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.capsule-card.locked {
+    background: linear-gradient(
+        145deg,
+        rgba(20, 26, 53, 0.95),
+        rgba(80, 60, 130, 0.15)
+    );
+}
+
+.capsule-card.unlocked {
+    background: linear-gradient(
+        145deg,
+        rgba(20, 26, 53, 0.95),
+        rgba(146, 112, 255, 0.12)
+    );
+}
+
+.capsule-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.capsule-icon {
+    font-size: 23px;
+}
+
+.capsule-card-header h3 {
+    color: var(--text);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.capsule-date {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.capsule-content {
+    padding: 15px;
+    border-radius: 10px;
+    background: rgba(8, 11, 26, 0.5);
+    margin-bottom: 18px;
+}
+
+.capsule-message {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.capsule-locked-message {
+    color: var(--lavender);
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.capsule-delete-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 120, 150, 0.3);
+    color: #ff9aad;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    transition: 0.3s ease;
+}
+
+.capsule-delete-btn:hover {
+    background: rgba(255, 120, 150, 0.12);
+    border-color: #ff9aad;
+}
+
+.empty-capsules {
+    text-align: center;
+    padding: 35px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 15px;
+    grid-column: 1 / -1;
+}
+
+.empty-capsules span {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.empty-capsules h3 {
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 8px;
+}
+
+.empty-capsules p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    .capsule-form {
+        padding: 18px;
+    }
+
+    .capsule-list {
+        grid-template-columns: 1fr;
+    }
+
+}
